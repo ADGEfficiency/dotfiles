@@ -1,6 +1,7 @@
 return {
 	-- "obsidian-nvim/obsidian.nvim",
 	"epwalsh/obsidian.nvim",
+	enabled = false,
 	version = "*",
 	lazy = true,
 	ft = "markdown",

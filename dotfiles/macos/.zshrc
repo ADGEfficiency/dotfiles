@@ -11,3 +11,5 @@ eval "$(keychain --eval --quiet ~/.ssh/github-air ~/.ssh/macbook-pro)"
 # Added by MotherDuck install script on Sat 10 Oct 2026 00:47:33 NZDT
 export PATH="/Users/adamgreen/.motherduck/bin:$PATH"
 # motherduck cli end
+#
+alias docs="cd ~/Documents/docs"
