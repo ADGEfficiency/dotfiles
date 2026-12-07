@@ -1,6 +1,6 @@
 {
   "defaultProvider": "openrouter",
-  "defaultModel": "~openai/gpt-astra-latest",
+  "defaultModel": "~anthropic/claude-opus-latest",
   "theme": "dracula",
   "packages": [
     "npm:@aliou/pi-guardrails",

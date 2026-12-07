@@ -1,5 +1,5 @@
 {
-  "$schema": "https://unpkg.com/@aliou/pi-guardrails@0.23.0/schema.json",
+  "$schema": "https://unpkg.com/@aliou/pi-guardrails@0.24.1/schema.json",
   "applyBuiltinDefaults": true,
   "version": "0.16.2",
   "onboarding": {
@@ -12,6 +12,8 @@
   },
   "pathAccess": {
     "mode": "ask",
+    "applyTo": "write",
+    "alwaysScope": "global",
     "allowedPaths": [
       {
         "kind": "file",
@@ -20,6 +22,18 @@
       {
         "kind": "directory",
         "path": "/workspaces"
+      },
+      {
+        "kind": "file",
+        "path": "~/Downloads"
+      },
+      {
+        "kind": "directory",
+        "path": "~/Downloads/ZERO 7 - Simple Things 2CD 2001/CD1"
+      },
+      {
+        "kind": "directory",
+        "path": "~/Downloads/Zero 7 - When It Falls"
       }
     ]
   }
