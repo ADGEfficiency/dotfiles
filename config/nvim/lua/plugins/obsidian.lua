@@ -8,6 +8,11 @@ return {
 		-- Required.
 		"nvim-lua/plenary.nvim",
 	},
+	config = function(_, opts)
+		opts.mappings = require("obsidian.config").MappingOpts.default()
+		opts.mappings["<cr>"] = { action = "<Nop>", opts = { buffer = true, desc = "Do nothing" } }
+		require("obsidian").setup(opts)
+	end,
 	opts = {
 		workspaces = {
 			{

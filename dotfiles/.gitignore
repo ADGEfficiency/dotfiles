@@ -42,3 +42,5 @@ temp
 **/.mypy_cache
 
 **/.claude/.cc-writes/
+
+**/.claude/settings.local.json

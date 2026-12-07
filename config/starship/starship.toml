@@ -1,7 +1,7 @@
 add_newline = true
 command_timeout = 2000
 
-format = """$shell$hostname$directory$line_break$character"""
+format = """$shell$username$directory$line_break$character"""
 right_format = """$cmd_duration$git_branch$python$nix_shell"""
 
 [shell]
@@ -21,9 +21,10 @@ success_symbol = "[ >∶](green)"
 error_symbol = "[ 󰙦 ](red)"
 vimcmd_symbol = "[  ](green)"
 
-[hostname]
-ssh_only = false
-format = "on [$hostname](fg:green) "
+[username]
+show_always = true
+style_user = "green"
+format = "as [$user]($style) "
 
 [directory]
 truncate_to_repo = false
