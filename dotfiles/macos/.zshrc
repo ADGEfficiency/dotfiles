@@ -5,8 +5,8 @@ export DYLD_FALLBACK_LIBRARY_PATH=/opt/homebrew/lib
 export POWERLINE_NERD_FONTS=1
 [ -f "$HOME/.local/bin/env" ] && . "$HOME/.local/bin/env"
 
-eval "$(keychain --eval --quiet ~/.ssh/github-air ~/.ssh/macbook-pro)"
-eval "$(keychain --eval --quiet ~/.ssh/id_ado ~/.ssh/id_github)"
+eval "$(keychain --eval --quiet --ignore-missing --immediate \
+  ~/.ssh/id_ado ~/.ssh/id_github ~/.ssh/github-air ~/.ssh/macbook-pro)"
 
 # motherduck cli begin
 # Added by MotherDuck install script on Sat 10 Oct 2026 00:47:33 NZDT
