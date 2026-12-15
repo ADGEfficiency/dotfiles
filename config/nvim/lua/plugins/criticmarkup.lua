@@ -11,8 +11,8 @@
 --   * it declares ]m / [m as global `nmap`, clobbering the built-in method motions
 --     in every filetype
 --   * its Accept()/Reject() detect the annotation kind with synID(), which returns 0
---     because treesitter.lua sets additional_vim_regex_highlighting = false
---     (ie syntax=off) — so its own :Critic silently does nothing
+--     because Tree-sitter highlighting disables Vim syntax (syntax=off),
+--     so its own :Critic silently does nothing
 --
 -- Highlighting uses matchadd() for the same syntax=off reason: the plugin's
 -- `syn region` definitions never render. Match highlighting combines over

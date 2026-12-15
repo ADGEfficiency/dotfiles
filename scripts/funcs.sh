@@ -82,7 +82,11 @@ remote() {
 }
 
 track() {
-  git fetch origin "$1"
+  if git show-ref --verify --quiet refs/heads/"$1"; then
+    git checkout "$1"
+    return
+  fi
+  git fetch origin "$1" || return
   git checkout -b "$1" "origin/$1"
 }
 
