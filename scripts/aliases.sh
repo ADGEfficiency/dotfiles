@@ -26,7 +26,8 @@ alias cls='clear && ls'
 
 # lsd
 alias ll='lsd --almost-all'
-alias ls='lsd --almost-all --long --icon auto --git --total-size'
+alias ls='lsd --almost-all --long --icon auto --git'
+alias lss='lsd --almost-all --long --icon auto --git --total-size'
 alias lt='lsd --almost-all --long --git --tree --depth 2'
 alias tree='lt'
 

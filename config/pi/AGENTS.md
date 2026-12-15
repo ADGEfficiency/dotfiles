@@ -116,6 +116,15 @@ Guidelines:
 - Use consistent verbs in function names - for example `load_daily_data` and `load_monthly_data` rather than `cache_monthly_data`
 - Consider these two approaches: 1. code is functional bits with other bits that deal with the concrete (ie side-effect free fu) 2. code is functions that do everything.  For mature projects, almost certainly I want the former (functional side-effect functions that I can test).  Always consider be consistent in what style occurs in a codebase.
 
+
+- Start with the direct implementation for the actual caller and data source.
+- Do not add input contracts, schema validators, or defensive type checks unless requested or required by a concrete failure.
+- Let library operations and conversions fail directly. Add explicit checks only for domain conditions they cannot enforce.
+- Do not add runtime validation solely to satisfy static typing. Use a precise annotation or justified typing.cast.
+- When simplifying, consider deleting behaviour before extracting helpers. A helper must reduce complexity, not merely relocate it.
+- Legacy POC input support is a separate decision, not an automatic compatibility requirement. Check callers and report the actual dependency.
+- When removing behaviour, remove its unused helpers, parameters, documentation, and tests together.
+
 ## Git Operations
 
 Never perform git operations (branch creation, commits, pushes, merges, checkouts). Adam handles all git workflow. Assume the working tree is on the correct branch, or ask to confirm.

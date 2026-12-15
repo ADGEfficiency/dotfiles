@@ -103,6 +103,15 @@ Neovim config is in `./config/nvim`. To use the Neovim setup alone, put the `nvi
 
 I use Lazy for package management in Neovim - it will install packages when you first open the editor.
 
+Tree-sitter uses the `main` branches of `nvim-treesitter` and `nvim-treesitter-textobjects` with Neovim 0.12+. The Brewfile includes `tree-sitter-cli`, which is required to build parsers. Listed parsers install automatically; use `:TSInstall <language>` for others.
+
+To migrate an existing installation:
+
+1. Run `brew install tree-sitter-cli`.
+2. In Neovim, run `:Lazy update nvim-treesitter nvim-treesitter-textobjects` and wait for it to finish.
+3. Restart Neovim, run `:TSUpdate`, and wait for parser updates to finish.
+4. Reopen the file.
+
 - `config/nvim/init.lua` for the entrypoint
 - `config/nvim/after` for filetype specific overrides
 - `config/nvim/lua/config` for general configuration

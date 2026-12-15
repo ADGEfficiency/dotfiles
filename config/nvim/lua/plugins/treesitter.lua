@@ -1,62 +1,56 @@
 return {
 	{
 		"nvim-treesitter/nvim-treesitter",
+		branch = "main",
+		lazy = false,
+		build = ":TSUpdate",
 		dependencies = {
-			{
-				"windwp/nvim-ts-autotag",
-			},
+			"windwp/nvim-ts-autotag",
 			{
 				"nvim-treesitter/nvim-treesitter-textobjects",
+				branch = "main",
+				opts = {},
 			},
 		},
 		config = function()
-			local status_ok, configs = pcall(require, "nvim-treesitter.configs")
-			if not status_ok then
-				return
-			end
+			local treesitter = require("nvim-treesitter")
+			treesitter.setup({})
 
-			-- markdown fence names that don't match the parser name
+			-- Markdown fence names that don't match the parser name.
 			vim.treesitter.language.register("c_sharp", { "csharp", "c#" })
 			vim.treesitter.language.register("gdscript", { "gd", "godot" })
 
-			configs.setup({
-				compilers = { "clang" },
-				-- A list of parser names, or "all"
-				ensure_installed = {
-					"c",
-					"lua",
-					"rust",
-					"python",
-					"html",
-					"javascript",
-					"bash",
-					"markdown",
-					"markdown_inline",
-					"c_sharp",
-					"gdscript",
-					"godot_resource",
-					"gdshader",
-				},
-				-- Install parsers synchronously (only applied to `ensure_installed`)
-				sync_install = false,
-				-- Automatically install missing parsers when entering buffer
-				-- Recommendation: set to false if you don't have `tree-sitter` CLI installed locally
-				auto_install = true,
-				highlight = {
-					-- `false` will disable the whole extension
-					enable = true,
-					-- disable = { "markdown" },
-					additional_vim_regex_highlighting = false,
-				},
-				textobjects = {
-					select = {
-						enable = true,
-						keymaps = {
-							["ib"] = "@block.inner",
-							["ab"] = "@block.outer",
-						},
-					},
-				},
+			treesitter.install({
+				"c",
+				"lua",
+				"rust",
+				"python",
+				"html",
+				"javascript",
+				"bash",
+				"markdown",
+				"markdown_inline",
+				"c_sharp",
+				"gdscript",
+				"godot_resource",
+				"gdshader",
+			})
+
+			vim.api.nvim_create_autocmd("FileType", {
+				group = vim.api.nvim_create_augroup("treesitter", { clear = true }),
+				callback = function(event)
+					local lang = vim.treesitter.language.get_lang(event.match)
+					if not lang or not vim.treesitter.language.add(lang) then
+						return
+					end
+
+					vim.treesitter.start(event.buf, lang)
+					for key, query in pairs({ ib = "@block.inner", ab = "@block.outer" }) do
+						vim.keymap.set({ "x", "o" }, key, function()
+							require("nvim-treesitter-textobjects.select").select_textobject(query, "textobjects")
+						end, { buffer = event.buf })
+					end
+				end,
 			})
 		end,
 	},

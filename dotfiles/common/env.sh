@@ -1,6 +1,11 @@
 #!/usr/bin/env bash
 export XDG_CONFIG_HOME="$HOME/.config"
 export PERSONAL_PATH="$HOME/personal"
+if command -v scutil >/dev/null 2>&1; then
+  case "$(scutil --get ComputerName)" in
+    *[Mm][Ee][Ll]*) export PERSONAL_PATH="$HOME/Documents/docs" ;;
+  esac
+fi
 export DIRENV_LOG_FORMAT=""
 # Only when dotfiles is mounted (ie not in standalone devcontainers)
 if [ -d "$HOME/dotfiles/config/pi" ]; then

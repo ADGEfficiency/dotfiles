@@ -6,6 +6,7 @@ tap "nikitabobko/tap"
 brew "bash"
 brew "git"
 brew "neovim"
+brew "tree-sitter-cli"
 brew "tmux"
 brew "zsh"
 
@@ -119,7 +120,7 @@ cask "mactex"
 
 brew "markdownlint-cli"
 cask "copilot-cli"
-brew "azure-cli"
+cask "azure-cli"
 brew "git-delta"
 cask "keycastr"
 
