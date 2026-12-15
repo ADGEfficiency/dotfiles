@@ -98,6 +98,23 @@ zi() {
 eval "$(direnv hook zsh)"
 
 pretzo_init
+
+_track() {
+  (( CURRENT == 2 )) || return 1
+  local -a branches
+  branches=(${(f)"$(git for-each-ref --format='%(refname:strip=3)' refs/remotes/origin/ 2>/dev/null)"})
+  compadd -- "${(@)branches:#HEAD}"
+}
+compdef _track track
+
+_gb() {
+  (( CURRENT == 2 )) || return 1
+  local -a branches
+  branches=(${(f)"$(git for-each-ref --format='%(refname:strip=2)' refs/heads/ 2>/dev/null)"})
+  compadd -- "${branches[@]}"
+}
+compdef _gb gb
+
 fzf_init
 git_fzf_init
 source "$HOME/dotfiles/dotfiles/common/env.sh"
