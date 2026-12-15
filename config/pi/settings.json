@@ -1,6 +1,6 @@
 {
   "defaultProvider": "openrouter",
-  "defaultModel": "~anthropic/claude-opus-latest",
+  "defaultModel": "~moonshotai/kimi-latest",
   "theme": "dracula",
   "packages": [
     "npm:@aliou/pi-guardrails",

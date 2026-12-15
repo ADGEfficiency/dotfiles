@@ -26,6 +26,18 @@
       {
         "kind": "file",
         "path": "~/Downloads"
+      },
+      {
+        "kind": "file",
+        "path": "~/dj"
+      },
+      {
+        "kind": "directory",
+        "path": "~/Music"
+      },
+      {
+        "kind": "directory",
+        "path": "/tmp"
       }
     ]
   }
