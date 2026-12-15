@@ -23,5 +23,10 @@ djmount() {
   fi
   [[ -d $v ]] && sudo rmdir "$v"   # empty stub would push the mount to adam-1
   osascript -e 'mount volume "smb://adam@mini.local/adam"' >/dev/null
-  mount | grep -q " on $v " && echo "ok - mounted $v" || echo "FAILED - is the mini awake?"
+  if mount | grep -q " on $v "; then
+    echo "ok - mounted $v"
+  else
+    echo "FAILED - is the mini awake?"
+    return 1
+  fi
 }
