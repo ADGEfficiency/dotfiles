@@ -1,6 +1,6 @@
 {
-  "defaultProvider": "github-copilot",
-  "defaultModel": "gpt-6.1-sol",
+  "defaultProvider": "openrouter",
+  "defaultModel": "~moonshotai/kimi-latest",
   "theme": "dracula",
   "packages": [
     "npm:@aliou/pi-guardrails",

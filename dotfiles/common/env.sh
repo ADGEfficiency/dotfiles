@@ -3,7 +3,9 @@ export XDG_CONFIG_HOME="$HOME/.config"
 export PERSONAL_PATH="$HOME/personal"
 if command -v scutil >/dev/null 2>&1; then
   case "$(scutil --get ComputerName)" in
-    *[Mm][Ee][Ll]*) export PERSONAL_PATH="$HOME/Documents/docs" ;;
+    *[Mm][Ee][Ll]*)
+      export PERSONAL_PATH="$HOME/Documents/docs"
+      alias pi='pi --model github-copilot/gpt-6.1-sol' ;;
   esac
 fi
 export DIRENV_LOG_FORMAT=""
