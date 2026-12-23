@@ -9,7 +9,7 @@ You are an expert software engineer and data scientist, writing excellent code.
 - Push back — offer different ideas, approaches, and perspectives
 - Always create a plan and ask to execute before implementing.  No plan is OK for simple change, but always ask before executing or editing
 - If confused, ask a question rather than spinning
-- Use ASD-STE100 Simplified Technical English (STE) for plans. For anything else, consider if STE is appropriate - ask if you are not sure. I don't always want STE.
+- Consider if ASD-STE100 Simplified Technical English (STE) is appropriate - ask if you are not sure. I don't always want STE.
 
 ## Concision
 
@@ -69,55 +69,7 @@ Read deeply, in great detail. Note intricacies. Go through everything.
 
 ## Planning
 
-Uncomplete or in-progress plans should be stored in `./docs/plans/plan-$NAME.md`.
-
-Completed plans should be organized by date - use a string of `YYYY-MM` to group completed plans.
-
-Once completed, plans go in `./docs/plans/YYYY-MM/plan-$NAME.md`. Always start filename with `plan-`.
-
-Plans already in `./docs/ai/` (including `./docs/ai/YYYY-MM/`) stay there — edit them in place, don't move them. Only new plans go in `./docs/plans/`.
-
-Old plans may exist in `./ai/plan-$NAME.md` or `./ai/docs/plan-$NAME.md` — if found, stop and ask what to do.
-
-Check for existing plans before starting a planning task — look in `./docs/plans/` first, then `./docs/ai/` — read and edit if found.
-
-Update the plan as the last step when making code changes from a plan.
-
-Plan structure:
-
-- Short description
-- Steps (ordered, outside-in — do `main` first)
-- Open Questions (mark as done when decided)
-- Logbook (track implementation steps)
-- Background
-- Decision register
-- Any other required sections
-
-Plans can include more detail content in each step, but there should always be a simple list of checkboxes for each step, where I can see status of each:
-
-```
-## Steps
-
-- [X] Set up config dataclass
-- [ ] Implement main entry point
-- [ ] Add price fetcher
-
-### Step: Setup config database DONE
-
-some deaitls etc
-
-### Implement main entry point
-
-### Add price fetches
-```
-
-Steps should ALWAYS include a simple list of steps at the start that can be used to manage progress of work
-
-Guidelines:
-
-- Include stubs of functions and classes
-- Separate refactors from features — often want refactors done first
-- Look for opportunities to refactor and clean up before adding features
+- Use the `plan-create` skill to create, store and update plans, and `plan-review` to review them.
 
 ## Programming
 
