@@ -30,3 +30,5 @@ djmount() {
     return 1
   fi
 }
+||||||| Stash base
+alias docs="cd ~/Documents/docs"

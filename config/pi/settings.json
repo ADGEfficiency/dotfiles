@@ -6,7 +6,8 @@
     "npm:@aliou/pi-guardrails",
     "npm:pi-vim",
     "npm:@ifi/pi-plan",
-    "npm:pi-web-access"
+    "npm:pi-web-access",
+    "npm:@earendil-works/pi-voice"
   ],
   "defaultThinkingLevel": "high",
   "lastChangelogVersion": "1.10.0",

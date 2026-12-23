@@ -4,8 +4,9 @@ export PERSONAL_PATH="$HOME/personal"
 if command -v scutil >/dev/null 2>&1; then
   case "$(scutil --get ComputerName)" in
     *[Mm][Ee][Ll]*)
-      export PERSONAL_PATH="$HOME/Documents/docs"
+      export PERSONAL_PATH="$HOME/docs"
       alias pi='pi --model github-copilot/gpt-6.1-sol' ;;
+    *[Mm][Ee][Ll]*) export PERSONAL_PATH="$HOME/docs" ;;
   esac
 fi
 export DIRENV_LOG_FORMAT=""
