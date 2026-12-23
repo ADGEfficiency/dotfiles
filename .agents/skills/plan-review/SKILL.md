@@ -1,10 +1,27 @@
 ---
-name: review-plan
-description: Review a plan.
+name: plan-review
+description: Review a plan, including any CriticMarkup edits and comments in it. Read when the user asks to review, critique or mark up a plan.
 ---
 Review & critique thoroughly. 
 
-If asked to propose improvements, respond inline.  If asked to improve, then edit the plan directly.
+If asked to propose improvements, respond inline.  If asked to improve, then edit the plan directly.  If asked to suggest edits in the plan file (mark up the plan), write them as CriticMarkup - see below.
+
+## CriticMarkup
+
+Plans may contain CriticMarkup - inline edits and comments from the author or other reviewers. Scan for it before reviewing.
+
+- `{++added text++}` - addition
+- `{--removed text--}` - deletion
+- `{~~old text~>new text~~}` - substitution
+- `{>>comment<<}` - comment
+- `{==text==}{>>comment<<}` - highlight, with a comment on that text
+
+How to use it:
+- Treat markup as pending, not accepted. Review the plan with the changes applied, and raise a finding for any change that is wrong or conflicts with the rest of the plan.
+- Comments are notes or questions from the author - respond to every one, as a finding or a question, quoting the text it is attached to.
+- When suggesting edits in the file, prefix your comments with an author tag, e.g. `{>>Genie: why not reuse load_prices?<<}`.
+- Accepting a change: apply it and remove the markers. Rejecting: keep the original text and remove the markers. Only resolve markup the user has decided on - leave the rest in place.
+- Markers can't span blank lines (split a multi-paragraph change into one marker per paragraph), can't nest, and shouldn't go inside code blocks, tables or YAML front matter.
 
 ## Output layout
 1. Verdict in 2-3 sentences.

@@ -1,5 +1,5 @@
 ---
-name: create-plan
+name: plan-create
 description: Guidance for creating and maintaining implementation plans. Read this skill when the user asks to create a plan, write a plan, start planning, or when beginning a complex multi-step task that needs a structured plan.
 ---
 
