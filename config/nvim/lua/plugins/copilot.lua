@@ -7,20 +7,12 @@ return {
 		opts = {
 			suggestion = { enabled = false },
 			panel = { enabled = false },
-			-- TODO
-			-- nes = {
-			-- 	enabled = true,
-			-- 	keymap = {
-			-- 		accept_and_goto = "<leader>ng",
-			-- 		accept = "<leader>ne",
-			-- 		dismiss = "<leader>nd",
-			-- 	},
-			-- },
 			filetypes = {
 				["*"] = true,
 				cvs = false,
 				gitcommit = false,
 				gitrebase = false,
+				go = false,
 				help = true,
 				hgcommit = false,
 				lua = true,
@@ -38,6 +30,16 @@ return {
 			{ "nvim-lua/plenary.nvim", branch = "master" },
 		},
 		build = "make tiktoken",
+		-- blink.cmp maps <Tab> buffer-locally and wins over CopilotChat's <Tab>
+		-- completion; opt out of blink here so resource completion (#file:, #buffer:) works
+		init = function()
+			vim.api.nvim_create_autocmd("FileType", {
+				pattern = "copilot-chat",
+				callback = function()
+					vim.b.completion = false
+				end,
+			})
+		end,
 		opts = {
 			system_prompt = [[You are an expert software engineer and data scientist.
 - Provide clear, concise explanations - favour less verbose implementations
@@ -59,11 +61,10 @@ return {
 - List tradeoffs, assumptions, and uncertainties explicitly when relevant
 - Prefer small, targeted edits over large rewrites
 - Produce directly usable code because responses may be copied into the codebase]],
-			model = "claude-sonnet-4.6",
+			model = "gpt-6-luna",
 			trusted_tools = { "file", "glob", "grep", "buffer", "gitdiff", "selection" },
 			auto_fold = false,
 			auto_insert_mode = true,
-			insert_at_end = true,
 			auto_follow_cursor = false,
 			history_path = vim.fn.stdpath("data") .. "/copilotchat_history",
 		},

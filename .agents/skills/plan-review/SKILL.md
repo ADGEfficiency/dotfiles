@@ -23,6 +23,26 @@ How to use it:
 - Accepting a change: apply it and remove the markers. Rejecting: keep the original text and remove the markers. Only resolve markup the user has decided on - leave the rest in place.
 - Markers can't span blank lines (split a multi-paragraph change into one marker per paragraph), can't nest, and shouldn't go inside code blocks, tables or YAML front matter.
 
+## Findings format
+
+- Number findings F1, F2... in one sequence across all groups.
+- Group them under `### Major`, `### Minor` and `### Other`.
+- Each finding has:
+  - a short title (reused in the response template)
+  - the problem, quoting the plan text it is about
+  - the proposed fix
+- For code changes, show the current code, then the proposed code:
+
+    ```python
+    current code
+    ```
+
+    Should become:
+
+    ```python
+    proposed code
+    ```
+
 ## Output layout
 1. Verdict in 2-3 sentences.
 2. Findings (format above).

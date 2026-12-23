@@ -21,6 +21,7 @@
 .python-version
 .testmondata
 .venv
+.wrangler
 Music
 NVIDIA*
 __pycache__
@@ -41,3 +42,5 @@ temp
 **/.mypy_cache
 
 **/.claude/.cc-writes/
+
+**/.claude/settings.local.json

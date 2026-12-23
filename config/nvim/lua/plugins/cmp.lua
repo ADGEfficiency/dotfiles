@@ -39,7 +39,7 @@ return {
 			},
 			keymap = {
 				["<CR>"] = { "fallback" },
-				["<Tab>"] = { "snippet_forward", "select_and_accept", "fallback" },
+				["<Tab>"] = { "snippet_forward", "fallback" },
 				["<S-Tab>"] = { "snippet_backward", "fallback" },
 			},
 			completion = {

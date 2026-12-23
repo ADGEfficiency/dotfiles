@@ -8,6 +8,7 @@ return {
 			vim.cmd([[colorscheme dracula]])
 			vim.cmd([[hi! link SpellBad Error]])
 			vim.cmd([[hi! link SpellLocal DiagnosticWarn]])
+
 		end,
 	},
 	{

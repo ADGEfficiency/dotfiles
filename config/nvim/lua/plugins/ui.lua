@@ -175,7 +175,7 @@ return {
 					},
 					lualine_x = {},
 					lualine_y = {},
-					lualine_z = { "progress", "location" },
+					lualine_z = { "progress", "location", "%L lines" },
 				},
 				tabline = {},
 				extensions = { "fzf" },
