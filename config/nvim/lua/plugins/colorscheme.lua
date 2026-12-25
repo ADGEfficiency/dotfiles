@@ -23,7 +23,4 @@ return {
 			})
 		end,
 	},
-	{
-		"rakr/vim-one",
-	},
 }

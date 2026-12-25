@@ -4,18 +4,8 @@
 -- No keymaps. Write annotations with the `critic-*` snippets in snippets/markdown.json,
 -- and resolve them with `:Critic accept` / `:Critic reject` on the cursor annotation.
 --
--- The upstream plugin is deliberately neutered — we clear its augroup, which is the
--- only thing that sources its autoload file. That file is broken for this config:
---   * it declares <localleader>e{a,d,h,c,s} as `<buffer>` maps at top level, so they
---     bind to whichever buffer is current when it loads and never apply again
---   * it declares ]m / [m as global `nmap`, clobbering the built-in method motions
---     in every filetype
---   * its Accept()/Reject() detect the annotation kind with synID(), which returns 0
---     because Tree-sitter highlighting disables Vim syntax (syntax=off),
---     so its own :Critic silently does nothing
---
--- Highlighting uses matchadd() for the same syntax=off reason: the plugin's
--- `syn region` definitions never render. Match highlighting combines over
+-- Highlighting uses matchadd() because Tree-sitter highlighting disables Vim syntax,
+-- so `syn region` definitions would never render. Match highlighting combines over
 -- treesitter's extmarks, so it shows without touching the treesitter config.
 
 local filetypes = { "markdown", "pandoc", "text" }
@@ -180,30 +170,16 @@ local function attach_command(buffer)
 	})
 end
 
-return {
-	"vim-pandoc/vim-criticmarkup",
-	ft = filetypes,
-	config = function()
-		-- Clearing the plugin's own augroup stops it ever sourcing its autoload file,
-		-- so none of its mappings or syntax regions are installed.
-		pcall(vim.api.nvim_del_augroup_by_name, "criticmarkup")
+set_highlights()
 
-		set_highlights()
-
-		local group = vim.api.nvim_create_augroup("criticmarkup_config", { clear = true })
-		vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = set_highlights })
-		vim.api.nvim_create_autocmd("FileType", {
-			group = group,
-			pattern = filetypes,
-			callback = function(args)
-				attach_command(args.buf)
-			end,
-		})
-		-- matchadd() is window-local, so re-apply whenever a buffer lands in a window.
-		vim.api.nvim_create_autocmd({ "BufWinEnter", "WinNew" }, { group = group, callback = attach_matches })
-
-		-- The ft trigger means FileType and BufWinEnter already fired for this buffer.
-		attach_command(0)
-		attach_matches()
+local group = vim.api.nvim_create_augroup("criticmarkup", { clear = true })
+vim.api.nvim_create_autocmd("ColorScheme", { group = group, callback = set_highlights })
+vim.api.nvim_create_autocmd("FileType", {
+	group = group,
+	pattern = filetypes,
+	callback = function(args)
+		attach_command(args.buf)
 	end,
-}
+})
+-- matchadd() is window-local, so re-apply whenever a buffer lands in a window.
+vim.api.nvim_create_autocmd({ "BufWinEnter", "WinNew" }, { group = group, callback = attach_matches })

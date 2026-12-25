@@ -1,18 +1,11 @@
 return {
-	-- "obsidian-nvim/obsidian.nvim",
-	"epwalsh/obsidian.nvim",
-	enabled = false,
-	version = "*",
+	"obsidian-nvim/obsidian.nvim",
+	version = "3.*",
 	lazy = true,
 	ft = "markdown",
-	dependencies = {
-		-- Required.
-		"nvim-lua/plenary.nvim",
-	},
-	config = function(_, opts)
-		opts.mappings = require("obsidian.config").MappingOpts.default()
-		opts.mappings["<cr>"] = { action = "<Nop>", opts = { buffer = true, desc = "Do nothing" } }
-		require("obsidian").setup(opts)
+	init = function()
+		-- The defaults take over <CR>, <C-a>, <C-x>, ]o and [o
+		vim.g.obsidian_default_keymap = false
 	end,
 	opts = {
 		workspaces = {
@@ -22,16 +15,24 @@ return {
 			},
 		},
 		ui = { enable = false },
+		footer = { enabled = false },
 		completion = {
-			nvim_cmp = false,
-			blink = true,
 			min_chars = 2,
 			create_new = false,
 		},
 		legacy_commands = false,
-		hl_groups = {
-			-- The options are passed directly to `vim.api.nvim_set_hl()`. See `:help nvim_set_hl`.
-			ObsidianTodo = { fg = "NONE", bg = "NONE" },
+		templates = { folder = "area/obsidian" },
+		note_id_func = function(title, path)
+			return require("obsidian.builtin").title_id(title, path)
+		end,
+		callbacks = {
+			enter_note = function()
+				vim.keymap.set("n", "<cr>", "<Nop>", { buffer = true, desc = "Do nothing" })
+				vim.keymap.set("n", "gf", function()
+					return require("obsidian.api").cursor_link() and "<cmd>Obsidian follow_link<cr>" or "gf"
+				end, { buffer = true, expr = true, desc = "Go to file" })
+				vim.keymap.set("n", "<leader>ch", "<cmd>Obsidian toggle_checkbox<cr>", { buffer = true, desc = "Toggle Checkbox" })
+			end,
 		},
 		frontmatter = {
 			func = function(note)

@@ -4,10 +4,10 @@ return {
 		"stevearc/conform.nvim",
 		config = function()
 			require("conform").setup({
-				notify_on_error = false,
+				notify_on_error = true,
 				format_on_save = {
 					timeout_ms = 20000,
-					lsp_fallback = true,
+					lsp_format = "fallback",
 				},
 
 				formatters_by_ft = {
@@ -16,7 +16,7 @@ return {
 						"shellharden",
 					},
 					sh = { "beautysh", "shellharden" },
-					html = { "djlintJinja", "prettier" },
+					html = { "djlintJinja" },
 					jinja = { "djlintJinja" },
 					json = { "jq" },
 					lua = { "stylua" },
@@ -29,7 +29,7 @@ return {
 					},
 					-- markdown = { "injected" },
 					javascript = { "prettier" },
-					css = { "stylelint" },
+					css = { "prettier" },
 					yaml = {
 						"yamlfix",
 						"trim_whitespace",

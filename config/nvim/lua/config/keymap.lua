@@ -48,8 +48,8 @@ km("n", "<C-h>", "<C-w>h", opts)
 km("n", "<C-l>", "<C-w>l", opts)
 
 -- Open linked file under cursor in new splits
-km("n", "<leader>fs", ":split | ObsidianFollowLink<CR>", opts)
-km("n", "<leader>fv", ":vsplit | ObsidianFollowLink<CR>", opts)
+km("n", "<leader>fs", ":split | Obsidian follow_link<CR>", opts)
+km("n", "<leader>fv", ":vsplit | Obsidian follow_link<CR>", opts)
 
 -- Open shell history
 km("n", "<leader>h", ":sp ~/.zsh_history<cr>", opts)

@@ -5,7 +5,7 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 	desc = "Highlight on yank",
 	group = vim.api.nvim_create_augroup("yank-highlight", { clear = true }),
 	callback = function()
-		vim.highlight.on_yank({ higroup = "Search", timeout = 200 })
+		vim.hl.on_yank({ higroup = "Search", timeout = 200 })
 	end,
 })
 
@@ -34,16 +34,18 @@ local markdown_group = vim.api.nvim_create_augroup("markdown", { clear = true })
 vim.api.nvim_create_autocmd("FileType", {
 	pattern = "markdown",
 	group = markdown_group,
-	callback = function()
+	callback = function(ev)
+		-- LSP hover floats are markdown scratch buffers
+		if vim.bo[ev.buf].buftype ~= "" then
+			return
+		end
 		vim.opt_local.syntax = "markdown"
 		vim.opt_local.spell = true
 		vim.opt_local.spelllang = { "en_nz" }
-		vim.opt_local.spellfile = vim.fn.expand("~/dotfiles/nvim/spell/en.utf-8.add")
+		vim.opt_local.spellfile = vim.fn.stdpath("config") .. "/spell/en.utf-8.add"
 		vim.opt_local.autoindent = false
 		vim.opt_local.smartindent = false
 		vim.opt_local.expandtab = true
-		vim.g.indentLine_enabled = 0
-		vim.opt.complete:append("k")
 		vim.opt_local.conceallevel = 0
 	end,
 })

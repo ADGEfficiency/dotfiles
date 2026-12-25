@@ -57,7 +57,7 @@ vim.opt.listchars = "tab:>-"
 -- Spell checking and language
 vim.opt.spell = false
 vim.opt.spelllang = "en_nz"
-vim.opt.spellsuggest = { "best", 9 }
+vim.opt.spellsuggest = "best,9"
 
 -- Automatically open quickfix list after running :make
 vim.cmd("autocmd QuickFixCmdPost [^l]* copen")

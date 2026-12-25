@@ -17,14 +17,20 @@ return {
 			vim.keymap.set("n", "gll", function()
 				vim.diagnostic.config({ virtual_lines = not vim.diagnostic.config().virtual_lines })
 			end, opts)
-			vim.keymap.set("n", "[d", vim.diagnostic.goto_prev, opts)
-			vim.keymap.set("n", "]d", vim.diagnostic.goto_next, opts)
+			vim.keymap.set("n", "[d", function()
+				vim.diagnostic.jump({ count = -1 })
+			end, opts)
+			vim.keymap.set("n", "]d", function()
+				vim.diagnostic.jump({ count = 1 })
+			end, opts)
 			vim.keymap.set("n", "<space>q", vim.diagnostic.setloclist, opts)
 
 			vim.diagnostic.config({
 				virtual_text = false,
-				signs = {
-					active = signs,
+				jump = {
+					on_jump = function(_, bufnr)
+						vim.diagnostic.open_float({ bufnr = bufnr, scope = "cursor", focus = false })
+					end,
 				},
 				update_in_insert = true,
 				underline = true,
@@ -33,7 +39,7 @@ return {
 					focusable = true,
 					style = "minimal",
 					border = "rounded",
-					source = "always",
+					source = true,
 					header = "",
 					prefix = "",
 					width = 160,
@@ -157,21 +163,9 @@ return {
 
 					vim.keymap.set("n", "gD", vim.lsp.buf.declaration, bufopts)
 					vim.keymap.set("n", "gd", vim.lsp.buf.definition, bufopts)
-					-- Large hover window shared by K and gk
-					local function large_hover()
-						vim.lsp.buf.hover({
-							border = "none",
-							height = 10,
-							width = 80,
-						})
-					end
-					vim.keymap.set("n", "K", large_hover, bufopts)
-					-- Same large hover but focus immediately
-					vim.keymap.set("n", "gk", function()
-						large_hover()
-						vim.defer_fn(function()
-							vim.cmd("wincmd w")
-						end, 10)
+					-- Press K again to focus the window, q to close it
+					vim.keymap.set("n", "K", function()
+						vim.lsp.buf.hover({ border = "none", max_width = 100, max_height = 30 })
 					end, bufopts)
 					vim.keymap.set("n", "<leader>k", vim.lsp.buf.signature_help, bufopts)
 					vim.keymap.set("n", "gi", vim.lsp.buf.implementation, bufopts)

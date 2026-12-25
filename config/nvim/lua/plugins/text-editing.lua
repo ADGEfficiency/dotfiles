@@ -1,21 +1,7 @@
 return {
-	{
-		"toppair/peek.nvim",
-		event = { "VeryLazy" },
-		build = "deno task --quiet build:fast",
-		config = function()
-			require("peek").setup({
-				theme = "light",
-				app = "browser",
-			})
-			vim.api.nvim_create_user_command("PeekOpen", require("peek").open, {})
-			vim.api.nvim_create_user_command("PeekClose", require("peek").close, {})
-		end,
-	},
 	{ "sindrets/diffview.nvim" },
 
 	{ "FooSoft/vim-argwrap" },
-	{ "mattn/emmet-vim" },
 	{
 		"folke/zen-mode.nvim",
 		opts = {
@@ -74,45 +60,7 @@ return {
 	{ "dhruvasagar/vim-table-mode" },
 	{ "dkarter/bullets.vim" },
 	{ "mzlogin/vim-markdown-toc" },
-	-- install with yarn or npm
-	{
-		"iamcco/markdown-preview.nvim",
-		cmd = { "MarkdownPreviewToggle", "MarkdownPreview", "MarkdownPreviewStop" },
-		build = "cd app && yarn install",
-		init = function()
-			vim.g.mkdp_filetypes = { "markdown" }
-		end,
-		ft = { "markdown" },
-	},
 
 	--- Text editing - HTML
 	{ "Glench/Vim-Jinja2-Syntax" },
-	{
-		"PedramNavid/dbtpal",
-		dependencies = {
-			"nvim-lua/plenary.nvim",
-			"nvim-telescope/telescope.nvim",
-		},
-		ft = {
-			"sql",
-			"md",
-			"yaml",
-		},
-		keys = {
-			{ "<leader>drf", "<cmd>DbtRun<cr>" },
-			{ "<leader>drp", "<cmd>DbtRunAll<cr>" },
-			{ "<leader>dtf", "<cmd>DbtTest<cr>" },
-			{ "<leader>dm", "<cmd>lua require('dbtpal.telescope').dbt_picker()<cr>" },
-		},
-		config = function()
-			require("dbtpal").setup({
-				path_to_dbt = "dbt",
-				path_to_dbt_project = "",
-				path_to_dbt_profiles_dir = "",
-				extended_path_search = true,
-				protect_compiled_files = true,
-			})
-			require("telescope").load_extension("dbtpal")
-		end,
-	},
 }

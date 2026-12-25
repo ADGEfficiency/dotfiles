@@ -9,7 +9,6 @@ return {
 				build = "cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release && cmake --install build --prefix build",
 				cond = vim.fn.executable("cmake") == 1,
 			},
-			"ptethng/telescope-makefile",
 			{
 				"isak102/telescope-git-file-history.nvim",
 				dependencies = { "tpope/vim-fugitive" },
@@ -122,7 +121,6 @@ return {
 			pcall(require("telescope").load_extension, "fzf")
 			pcall(require("telescope").load_extension, "ui-select")
 			pcall(require("telescope").load_extension, "git_file_history")
-			pcall(require("telescope").load_extension, "make")
 		end,
 	},
 }

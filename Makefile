@@ -60,7 +60,6 @@ clean-nvim:
 	# clean packer stuff
 	rm -rf ~/.local/share/nvim/site
 	rm -rf ./plugin
-	rm -rf ~/dotfiles/nvim/plugin
 	rm -rf ~/.config/nvim/pack
 	# clean lazy stuff
 	rm -rf ~/.local/share/nvim/lazy ~/.local/state/nvim/lazy

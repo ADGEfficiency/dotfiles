@@ -1,11 +1,5 @@
 return {
 	{
-		"saghen/blink.compat",
-		version = "*",
-		lazy = true,
-		opts = {},
-	},
-	{
 		"saghen/blink.cmp",
 		dependencies = {
 			"Kaiser-Yang/blink-cmp-dictionary",
@@ -14,7 +8,6 @@ return {
 			"mikavilpas/blink-ripgrep.nvim",
 			"moyiz/blink-emoji.nvim",
 			"nvim-lua/plenary.nvim",
-			"bydlw98/blink-cmp-env",
 		},
 		version = "*",
 		---@module 'blink.cmp'
@@ -184,7 +177,6 @@ return {
 				},
 				per_filetype = {
 					markdown = {
-						"obsidian",
 						"copilot",
 						"snippets",
 						"path",
@@ -256,10 +248,6 @@ return {
 						module = "blink-emoji",
 						name = "Emoji",
 						score_offset = 1,
-					},
-					obsidian = {
-						name = "obsidian",
-						module = "blink.compat.source",
 					},
 				},
 			},

@@ -66,9 +66,13 @@ return {
 				"BufWritePost",
 				"BufReadPost",
 				"BufEnter",
+				-- Lints the first file: this plugin loads too late for its BufReadPost
 				"VimEnter",
 			}, {
-				callback = function()
+				callback = function(ev)
+					if vim.bo[ev.buf].buftype ~= "" then
+						return
+					end
 					require("lint").try_lint()
 				end,
 			})

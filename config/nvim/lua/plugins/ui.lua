@@ -108,8 +108,6 @@ return {
 				},
 				sign_priority = 6,
 				update_debounce = 100,
-				-- Use default
-				status_formtter = nil,
 				max_file_length = 40000,
 				preview_config = {
 					-- Options passed to nvim_open_win
