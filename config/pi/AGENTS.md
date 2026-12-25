@@ -36,6 +36,7 @@ Exception: plans, notes, and technical docs stay detailed. Concision is about no
 - Prefer small targeted edits over rewriting entire files
 - Never start changing code without explicit approval
 - If you need to create a folder or rename/move a file, stop and ask
+- Asking first depends on location: where a project's instructions say you can act without asking (ie `area/ai` in `~/personal`), just do it. Everywhere else, ask first
 - Search the internet / check documentation when needed
 
 ## Searching & Reading

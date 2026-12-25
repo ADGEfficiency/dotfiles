@@ -157,8 +157,6 @@ alias poetry-clean='poetry cache clear pypi --all'
 
 alias brew-list='brew list'
 
-alias get='$EDITOR $PERSONAL_PATH/area/to/get.md'
-
 # sets term colors when sshing
 alias ssh='TERM=xterm-256color ssh'
 
