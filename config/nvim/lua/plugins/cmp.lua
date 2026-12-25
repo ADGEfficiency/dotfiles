@@ -3,8 +3,8 @@ return {
 		"saghen/blink.cmp",
 		dependencies = {
 			"Kaiser-Yang/blink-cmp-dictionary",
-			"echasnovski/mini.icons",
-			"giuxtaposition/blink-cmp-copilot",
+			"nvim-mini/mini.icons",
+			"fang2hou/blink-copilot",
 			"mikavilpas/blink-ripgrep.nvim",
 			"moyiz/blink-emoji.nvim",
 			"nvim-lua/plenary.nvim",
@@ -192,7 +192,7 @@ return {
 				providers = {
 					copilot = {
 						name = "copilot",
-						module = "blink-cmp-copilot",
+						module = "blink-copilot",
 						async = true,
 						score_offset = 100,
 						min_keyword_length = 0,

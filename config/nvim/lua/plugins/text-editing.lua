@@ -1,5 +1,5 @@
 return {
-	{ "sindrets/diffview.nvim" },
+	{ "dlyongemallo/diffview-plus.nvim" },
 
 	{ "FooSoft/vim-argwrap" },
 	{
@@ -58,7 +58,7 @@ return {
 	{ "Vimjas/vim-python-pep8-indent" },
 	--- Text editing - Markdown
 	{ "dhruvasagar/vim-table-mode" },
-	{ "dkarter/bullets.vim" },
+	{ "bullets-vim/bullets.vim" },
 	{ "mzlogin/vim-markdown-toc" },
 
 	--- Text editing - HTML

@@ -85,13 +85,7 @@ km("n", "<leader>a", ":ArgWrap<cr>", opts)
 vim.keymap.set("n", "<leader>t", vim.cmd.UndotreeToggle)
 
 -- Diffview toggle
-vim.keymap.set("n", "<leader>dd", function()
-	if next(require("diffview.lib").views) == nil then
-		vim.cmd("DiffviewOpen")
-	else
-		vim.cmd("DiffviewClose")
-	end
-end, { desc = "Toggle Diffview" })
+vim.keymap.set("n", "<leader>dd", "<cmd>DiffviewToggle<cr>", { desc = "Toggle Diffview" })
 
 km("n", "<leader>w", ":WinResizerStartResize<cr>", opts)
 
