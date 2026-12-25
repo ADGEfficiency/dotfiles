@@ -34,6 +34,23 @@ return {
 				"gdscript",
 				"godot_resource",
 				"gdshader",
+				"css",
+				"diff",
+				"dockerfile",
+				"fish",
+				"gitcommit",
+				"go",
+				"gomod",
+				"htmldjango",
+				"jinja",
+				"jinja_inline",
+				"json",
+				"make",
+				"sql",
+				"toml",
+				"typescript",
+				"xml",
+				"yaml",
 			})
 
 			vim.api.nvim_create_autocmd("FileType", {
@@ -41,6 +58,10 @@ return {
 				callback = function(event)
 					local lang = vim.treesitter.language.get_lang(event.match)
 					if not lang or not vim.treesitter.language.add(lang) then
+						return
+					end
+					-- Without queries there are no highlights, so leave Vim syntax on
+					if not vim.treesitter.query.get(lang, "highlights") then
 						return
 					end
 

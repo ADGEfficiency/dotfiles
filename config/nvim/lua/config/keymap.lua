@@ -182,9 +182,6 @@ vim.keymap.set("n", "<leader>dw", function()
 	end
 end, { desc = "Toggle diff ignore whitespace" })
 
--- ZenMode
-vim.keymap.set("n", "<leader>z", ":ZenMode<CR>")
-
 -- Misc / Unused / Broken
 
 -- change nvim behaviour of replacing buffer after ciw

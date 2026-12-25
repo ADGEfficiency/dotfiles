@@ -1,9 +1,7 @@
 return {
-	{ "nvim-web-devicons" },
 	{
 		-- Buffers in top bar
 		"romgrk/barbar.nvim",
-		dependencies = { "nvim-web-devicons" },
 		config = function()
 			require("barbar").setup({
 				auto_hide = false,

@@ -2,7 +2,14 @@ return {
 	{
 		"nvim-mini/mini.nvim",
 		version = false,
+		-- Load before the plugins that use the icons, but after the colorscheme
+		lazy = false,
+		priority = 900,
 		config = function()
+			-- icons, also for plugins that expect nvim-web-devicons
+			require("mini.icons").setup()
+			require("mini.icons").mock_nvim_web_devicons()
+
 			-- text editing
 			require("mini.comment").setup()
 			require("mini.surround").setup({
@@ -25,10 +32,16 @@ return {
 			vim.api.nvim_create_user_command("BD", function()
 				require("mini.bufremove").delete()
 			end, {})
-			require("mini.operators").setup()
+			-- The default prefixes hide gr (LSP references) and gx (open URL)
+			require("mini.operators").setup({
+				replace = { prefix = "gR" },
+				exchange = { prefix = "gX" },
+			})
 
 			-- keymap for zoom
-			vim.keymap.set("n", "<leader>Z", require("mini.misc").zoom, { desc = "Zoom current buffer" })
+			vim.keymap.set("n", "<leader>z", function()
+				require("mini.misc").zoom()
+			end, { desc = "Zoom current buffer" })
 
 			-- enhanced text objects
 			require("mini.ai").setup({

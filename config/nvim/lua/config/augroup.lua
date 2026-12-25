@@ -11,8 +11,8 @@ vim.api.nvim_create_autocmd("TextYankPost", {
 
 -- Filetype Specific
 
--- .jinja.html
-vim.cmd("au BufRead,BufNewFile *.jinja setfiletype jinja.html")
+-- Neovim only detects .jinja
+vim.filetype.add({ extension = { j2 = "jinja", jinja2 = "jinja" } })
 
 -- .bats
 -- Set the filetype for *.bats files to sh

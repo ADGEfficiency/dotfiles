@@ -3,7 +3,6 @@ return {
 		"saghen/blink.cmp",
 		dependencies = {
 			"Kaiser-Yang/blink-cmp-dictionary",
-			"nvim-mini/mini.icons",
 			"fang2hou/blink-copilot",
 			"mikavilpas/blink-ripgrep.nvim",
 			"moyiz/blink-emoji.nvim",

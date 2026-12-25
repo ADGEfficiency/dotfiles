@@ -113,6 +113,9 @@ vim.opt.shiftwidth = 2
 -- Insert 2 spaces for a tab
 vim.opt.tabstop = 2
 
+-- Python: indent one level inside brackets, and align the closing bracket with the opening line
+vim.g.python_indent = { open_paren = "shiftwidth()", closed_paren_align_last_line = false }
+
 -- Highlight the current line
 vim.opt.cursorline = true
 

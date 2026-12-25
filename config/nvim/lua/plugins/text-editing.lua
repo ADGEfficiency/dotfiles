@@ -3,21 +3,6 @@ return {
 
 	{ "FooSoft/vim-argwrap" },
 	{
-		"folke/zen-mode.nvim",
-		opts = {
-			window = {
-				backdrop = 1.0,
-				width = 1.0,
-				height = 1.0,
-			},
-			plugins = {
-				options = {
-					laststatus = 0,
-				},
-			},
-		},
-	},
-	{
 		"mbbill/undotree",
 		config = function()
 			-- Set undotree to focus when toggled
@@ -54,13 +39,14 @@ return {
 		},
 		main = "ibl",
 	},
-	-- Text editing - Python
-	{ "Vimjas/vim-python-pep8-indent" },
 	--- Text editing - Markdown
-	{ "dhruvasagar/vim-table-mode" },
+	{
+		"dhruvasagar/vim-table-mode",
+		init = function()
+			-- The default <leader>t prefix delays the undotree keymap
+			vim.g.table_mode_map_prefix = "<leader><Bar>"
+		end,
+	},
 	{ "bullets-vim/bullets.vim" },
 	{ "mzlogin/vim-markdown-toc" },
-
-	--- Text editing - HTML
-	{ "Glench/Vim-Jinja2-Syntax" },
 }

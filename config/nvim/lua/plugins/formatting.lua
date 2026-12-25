@@ -17,6 +17,8 @@ return {
 					},
 					sh = { "beautysh", "shellharden" },
 					html = { "djlintJinja" },
+					-- Neovim gives .html files with Jinja tags this filetype
+					htmldjango = { "djlintJinja" },
 					jinja = { "djlintJinja" },
 					json = { "jq" },
 					lua = { "stylua" },

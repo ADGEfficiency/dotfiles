@@ -48,6 +48,7 @@ return {
 				gdscript = { "gdlint" },
 				go = { "golangcilint" },
 				html = { "djlint" },
+				htmldjango = { "djlint" },
 				javascript = { "jshint" },
 				jinja = { "markdownlint", "codespell" },
 				jinja2 = { "markdownlint", "codespell" },
