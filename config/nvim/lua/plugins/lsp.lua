@@ -7,14 +7,7 @@ return {
 			-- TODO - should these be elsewhere?
 			local opts = { noremap = true, silent = true }
 			vim.keymap.set("n", "gl", vim.diagnostic.open_float, opts)
-			-- vim.keymap.set("n", "gll", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", opts)
-			-- vim.keymap.set("n", "gll", function()
-			-- 	vim.diagnostic.open_float({ scope = "buffer" })
-			-- end, opts)
-			-- vim.keymap.set("n", "gll", function()
-			-- 	vim.diagnostic.config({ virtual_text = not vim.diagnostic.config().virtual_text })
-			-- end, opts)
-			vim.keymap.set("n", "gll", function()
+			vim.keymap.set("n", "<leader>l", function()
 				vim.diagnostic.config({ virtual_lines = not vim.diagnostic.config().virtual_lines })
 			end, opts)
 			vim.keymap.set("n", "[d", function()
@@ -151,7 +144,13 @@ return {
 			vim.lsp.config["marksman"] = {
 				cmd = { "marksman", "server" },
 				filetypes = { "markdown" },
-				root_markers = { ".marksman.toml", ".git" },
+				-- obsidian-ls covers the vault; marksman adds duplicate definitions there
+				root_dir = function(bufnr, on_dir)
+					local root = vim.fs.root(bufnr, { ".marksman.toml", ".git" })
+					if root ~= vim.fs.normalize("~/personal") then
+						on_dir(root)
+					end
+				end,
 			}
 			vim.lsp.enable("marksman")
 
@@ -176,11 +175,11 @@ return {
 					end, bufopts)
 					vim.keymap.set("n", "<space>D", vim.lsp.buf.type_definition, bufopts)
 					vim.keymap.set("n", "<space>ca", vim.lsp.buf.code_action, bufopts)
-					vim.keymap.set("n", "gr", vim.lsp.buf.references, bufopts)
-					vim.keymap.set("n", "grr", vim.lsp.buf.rename, bufopts)
-					vim.keymap.set("n", "gdx", ":belowright split | lua vim.lsp.buf.definition()<CR>", opts)
-					vim.keymap.set("n", "gdv", ":vsplit | lua vim.lsp.buf.definition()<CR>", opts)
-					vim.keymap.set("n", "gdt", ":tab split | lua vim.lsp.buf.definition()<CR>", opts)
+					-- nowait: do not wait for the default gra, gri, grn, grr, grt and grx
+					vim.keymap.set("n", "gr", vim.lsp.buf.references, { buffer = bufnr, silent = true, nowait = true })
+					vim.keymap.set("n", "<leader>rn", vim.lsp.buf.rename, bufopts)
+					vim.keymap.set("n", "<leader>ds", ":belowright split | lua vim.lsp.buf.definition()<CR>", opts)
+					vim.keymap.set("n", "<leader>dv", ":vsplit | lua vim.lsp.buf.definition()<CR>", opts)
 				end,
 			})
 		end,

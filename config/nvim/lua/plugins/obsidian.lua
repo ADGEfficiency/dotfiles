@@ -28,9 +28,6 @@ return {
 		callbacks = {
 			enter_note = function()
 				vim.keymap.set("n", "<cr>", "<Nop>", { buffer = true, desc = "Do nothing" })
-				vim.keymap.set("n", "gf", function()
-					return require("obsidian.api").cursor_link() and "<cmd>Obsidian follow_link<cr>" or "gf"
-				end, { buffer = true, expr = true, desc = "Go to file" })
 				vim.keymap.set("n", "<leader>ch", "<cmd>Obsidian toggle_checkbox<cr>", { buffer = true, desc = "Toggle Checkbox" })
 			end,
 		},

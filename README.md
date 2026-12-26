@@ -124,7 +124,7 @@ To migrate an existing installation:
 Important keymaps:
 
 - `gl`
-- `gll`
+- `,l`
 - `zt`
 - `zz`
 - `zb`
